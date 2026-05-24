@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Connect farmers with agricultural workers — Telugu & English" />
+  <title data-i18n="meta.title">Karshaka Seva — Farmer & Worker Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Welcome: language → role -->
+  <div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-brand">
+        <span class="welcome-logo" aria-hidden="true">🌾</span>
+        <h1 id="welcomeTitle">Karshaka Seva</h1>
+        <p class="welcome-tagline">కర్షక సేవ</p>
+      </div>
+
+      <div class="welcome-step" id="stepLang">
+        <h2 class="welcome-heading">Select language</h2>
+        <p class="welcome-heading-te">భాష ఎంచుకోండి</p>
+        <div class="welcome-options">
+          <button type="button" class="welcome-choice" data-pick-lang="en">
+            <span class="choice-icon">🇬🇧</span>
+            <span class="choice-title">English</span>
+            <span class="choice-sub">ఇంగ్లీష్</span>
+          </button>
+          <button type="button" class="welcome-choice" data-pick-lang="te">
+            <span class="choice-icon">🇮🇳</span>
+            <span class="choice-title">తెలుగు</span>
+            <span class="choice-sub">Telugu</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="welcome-step hidden" id="stepRole">
+        <h2 class="welcome-heading" data-i18n="welcome.roleTitle">Who are you?</h2>
+        <p class="welcome-sub" data-i18n="welcome.roleSub">Choose one to see the right screen</p>
+        <div class="welcome-options">
+          <button type="button" class="welcome-choice welcome-choice-farmer" data-pick-role="farmer">
+            <span class="choice-icon">👨‍🌾</span>
+            <span class="choice-title" data-i18n="welcome.farmer">I am a Farmer</span>
+            <span class="choice-sub" data-i18n="welcome.farmerSub">Post work & find workers</span>
+          </button>
+          <button type="button" class="welcome-choice welcome-choice-worker" data-pick-role="worker">
+            <span class="choice-icon">🧑‍🌾</span>
+            <span class="choice-title" data-i18n="welcome.worker">I need Work</span>
+            <span class="choice-sub" data-i18n="welcome.workerSub">Browse farm jobs nearby</span>
+          </button>
+        </div>
+        <button type="button" class="welcome-back" id="backToLang" data-i18n="welcome.back">← Change language</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Home">
+        <span class="logo-icon" aria-hidden="true">🌾</span>
+        <span class="logo-text" data-i18n="brand">Karshaka Seva</span>
+      </a>
+      <nav class="nav" aria-label="Main" id="mainNav">
+        <a href="#how" data-i18n="nav.how">How it works</a>
+        <a href="#jobs" class="nav-worker-only" data-i18n="nav.jobs">Find work</a>
+        <a href="#post" class="nav-farmer-only" data-i18n="nav.post">Post work</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-switch" id="switchRole" data-i18n="nav.switch">Switch</button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+        </div>
+        <button type="button" class="btn btn-outline mobile-menu-btn" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#jobs" class="nav-worker-only" data-i18n="nav.jobs">Find work</a>
+      <a href="#post" class="nav-farmer-only" data-i18n="nav.post">Post work</a>
+      <button type="button" class="mobile-switch" id="switchRoleMobile" data-i18n="nav.switch">Switch farmer / worker</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Farmer home -->
+    <section class="hero view-farmer" id="heroFarmer">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-badge" data-i18n="hero.farmer.badge">Farmer dashboard</p>
+          <h1 data-i18n="hero.farmer.title">Post work and find workers for your land</h1>
+          <p class="hero-desc" data-i18n="hero.farmer.desc">Tell workers what crop, where your farm is, daily wage, and how many people you need.</p>
+          <div class="hero-cta">
+            <a href="#post" class="btn btn-primary" data-i18n="hero.farmer.cta">Post a job now</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong id="statJobsFarmer">0</strong>
+              <span data-i18n="hero.statJobs">Open jobs on site</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="card-float card-1">
+            <span>🌾</span>
+            <p data-i18n="hero.farmer.card1">Need 10 workers for harvest</p>
+          </div>
+          <div class="card-float card-2">
+            <span>📋</span>
+            <p data-i18n="hero.farmer.card2">Workers call you directly</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Worker home -->
+    <section class="hero view-worker" id="heroWorker">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-badge hero-badge-worker" data-i18n="hero.worker.badge">Find farm work</p>
+          <h1 data-i18n="hero.worker.title">Browse jobs on farms near you</h1>
+          <p class="hero-desc" data-i18n="hero.worker.desc">See crop, village, wage, and dates. Call or WhatsApp the farmer to join the work.</p>
+          <div class="hero-cta">
+            <a href="#jobs" class="btn btn-primary" data-i18n="hero.worker.cta">See available jobs</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong id="statJobsWorker">0</strong>
+              <span data-i18n="hero.statJobs">Jobs available</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="card-float card-1">
+            <span>🍅</span>
+            <p data-i18n="hero.worker.card1">Tomato picking — Guntur</p>
+          </div>
+          <div class="card-float card-2">
+            <span>💰</span>
+            <p data-i18n="hero.worker.card2">₹400–500 per day</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <h2 class="section-title" data-i18n="how.title">How it works</h2>
+        <p class="section-sub view-farmer" data-i18n="how.farmer.sub">Steps for farmers</p>
+        <p class="section-sub view-worker" data-i18n="how.worker.sub">Steps for workers</p>
+
+        <div class="steps view-farmer" id="howFarmer">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3 data-i18n="how.farmer.s1.title">Fill job details</h3>
+            <p data-i18n="how.farmer.s1.desc">Crop, village, workers needed, wage per day, and start date.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3 data-i18n="how.farmer.s2.title">Workers contact you</h3>
+            <p data-i18n="how.farmer.s2.desc">They call or WhatsApp from your posted phone number.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3 data-i18n="how.farmer.s3.title">Work on your farm</h3>
+            <p data-i18n="how.farmer.s3.desc">Meet workers at the field and start the job.</p>
+          </article>
+        </div>
+
+        <div class="steps view-worker" id="howWorker">
+          <article class="step">
+            <div class="step-num">1</div>
+            <h3 data-i18n="how.worker.s1.title">Browse jobs</h3>
+            <p data-i18n="how.worker.s1.desc">Search by crop or village to find work near you.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">2</div>
+            <h3 data-i18n="how.worker.s2.title">Contact farmer</h3>
+            <p data-i18n="how.worker.s2.desc">Use Call or WhatsApp on the job card.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">3</div>
+            <h3 data-i18n="how.worker.s3.title">Go to the farm</h3>
+            <p data-i18n="how.worker.s3.desc">Agree on wage and timing, then do the field work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt view-worker" id="jobs">
+      <div class="container">
+        <h2 class="section-title" data-i18n="jobs.title">Find farm work</h2>
+        <p class="section-sub" data-i18n="jobs.sub">Browse jobs posted by farmers near you</p>
+
+        <div class="filters">
+          <input type="search" id="searchJobs" class="input" data-i18n-placeholder="jobs.search" placeholder="Search crop, village..." />
+          <select id="filterCrop" class="select" aria-label="Crop filter">
+            <option value="" data-i18n="jobs.allCrops">All crops</option>
+            <option value="rice" data-i18n="crop.rice">Rice</option>
+            <option value="cotton" data-i18n="crop.cotton">Cotton</option>
+            <option value="tomato" data-i18n="crop.tomato">Tomato</option>
+            <option value="maize" data-i18n="crop.maize">Maize</option>
+            <option value="chilli" data-i18n="crop.chilli">Chilli</option>
+            <option value="groundnut" data-i18n="crop.groundnut">Groundnut</option>
+            <option value="other" data-i18n="crop.other">Other</option>
+          </select>
+        </div>
+
+        <div id="jobsList" class="jobs-grid" role="list"></div>
+        <p id="jobsEmpty" class="empty-msg hidden" data-i18n="jobs.empty">No jobs yet. Farmers can post the first job below.</p>
+      </div>
+    </section>
+
+    <section class="section view-farmer" id="post">
+      <div class="container">
+        <div class="post-grid">
+          <div class="post-info">
+            <h2 class="section-title" data-i18n="post.title">Post work (Farmers)</h2>
+            <p class="section-sub" data-i18n="post.sub">Share your farm job so workers can contact you</p>
+            <ul class="tips">
+              <li data-i18n="post.tip1">Mention exact village and landmark</li>
+              <li data-i18n="post.tip2">State daily wage clearly (₹ per day)</li>
+              <li data-i18n="post.tip3">Include food or transport if provided</li>
+            </ul>
+          </div>
+          <form id="postForm" class="post-form" novalidate>
+            <div class="form-row">
+              <label for="farmerName" data-i18n="form.farmerName">Your name</label>
+              <input type="text" id="farmerName" class="input" required maxlength="80" data-i18n-placeholder="form.farmerNamePh" placeholder="Farmer name" />
+            </div>
+            <div class="form-row">
+              <label for="phone" data-i18n="form.phone">Phone number</label>
+              <input type="tel" id="phone" class="input" required pattern="[0-9+\s-]{10,15}" maxlength="15" placeholder="9876543210" />
+            </div>
+            <div class="form-row">
+              <label for="crop" data-i18n="form.crop">Crop / work type</label>
+              <select id="crop" class="select" required>
+                <option value="" data-i18n="form.selectCrop">Select crop</option>
+                <option value="rice" data-i18n="crop.rice">Rice</option>
+                <option value="cotton" data-i18n="crop.cotton">Cotton</option>
+                <option value="tomato" data-i18n="crop.tomato">Tomato</option>
+                <option value="maize" data-i18n="crop.maize">Maize</option>
+                <option value="chilli" data-i18n="crop.chilli">Chilli</option>
+                <option value="groundnut" data-i18n="crop.groundnut">Groundnut</option>
+                <option value="other" data-i18n="crop.other">Other</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="workType" data-i18n="form.workType">Kind of work</label>
+              <select id="workType" class="select" required>
+                <option value="" data-i18n="form.selectWork">Select work</option>
+                <option value="planting" data-i18n="work.planting">Planting</option>
+                <option value="harvest" data-i18n="work.harvest">Harvest</option>
+                <option value="weeding" data-i18n="work.weeding">Weeding</option>
+                <option value="irrigation" data-i18n="work.irrigation">Irrigation</option>
+                <option value="spraying" data-i18n="work.spraying">Spraying</option>
+                <option value="other" data-i18n="work.other">Other</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="village" data-i18n="form.village">Village / area</label>
+              <input type="text" id="village" class="input" required maxlength="100" data-i18n-placeholder="form.villagePh" placeholder="Village name" />
+            </div>
+            <div class="form-row two-col">
+              <div>
+                <label for="workers" data-i18n="form.workers">Workers needed</label>
+                <input type="number" id="workers" class="input" min="1" max="500" value="5" required />
+              </div>
+              <div>
+                <label for="wage" data-i18n="form.wage">Daily wage (₹)</label>
+                <input type="number" id="wage" class="input" min="100" max="5000" step="50" value="400" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="startDate" data-i18n="form.startDate">Start date</label>
+              <input type="date" id="startDate" class="input" required />
+            </div>
+            <div class="form-row">
+              <label for="duration" data-i18n="form.duration">Duration (days)</label>
+              <input type="number" id="duration" class="input" min="1" max="90" value="3" required />
+            </div>
+            <div class="form-row">
+              <label for="notes" data-i18n="form.notes">Extra details (optional)</label>
+              <textarea id="notes" class="input textarea" rows="3" maxlength="300" data-i18n-placeholder="form.notesPh" placeholder="Food provided, timing, etc."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="form.submit">Post job</button>
+            <p id="formSuccess" class="form-msg success hidden" data-i18n="form.success">Job posted successfully!</p>
+            <p id="formError" class="form-msg error hidden" data-i18n="form.error">Please fill all required fields.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt view-worker" id="cropsSection">
+      <div class="container">
+        <h2 class="section-title" data-i18n="crops.title">Common crops & work</h2>
+        <div class="crop-tags" id="cropTags"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-brand"><span aria-hidden="true">🌾</span> <span data-i18n="brand">Karshaka Seva</span></p>
+      <p class="footer-tag" data-i18n="footer.tag">Connecting farmers and agricultural workers</p>
+      <p class="footer-note" data-i18n="footer.note">Demo site — jobs saved on your device. Add a backend later for real users.</p>
+    </div>
+  </footer>
+  </div><!-- /appShell -->
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
