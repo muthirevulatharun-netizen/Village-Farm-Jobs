@@ -70,6 +70,7 @@
         <a href="#post" class="nav-farmer-only" data-i18n="nav.post">Post work</a>
       </nav>
       <div class="header-actions">
+        <span id="cloudStatus" class="cloud-status hidden" aria-live="polite"></span>
         <button type="button" class="btn btn-outline btn-switch" id="switchRole" data-i18n="nav.switch">Switch</button>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
@@ -210,6 +211,7 @@
           </select>
         </div>
 
+        <p id="jobsLoading" class="jobs-loading-msg" data-i18n="cloud.loading">Loading jobs from cloud...</p>
         <div id="jobsList" class="jobs-grid" role="list"></div>
         <p id="jobsEmpty" class="empty-msg hidden" data-i18n="jobs.empty">No jobs yet. Farmers can post the first job below.</p>
       </div>
@@ -307,13 +309,17 @@
     <div class="container footer-inner">
       <p class="footer-brand"><span aria-hidden="true">🌾</span> <span data-i18n="brand">Karshaka Seva</span></p>
       <p class="footer-tag" data-i18n="footer.tag">Connecting farmers and agricultural workers</p>
-      <p class="footer-note" data-i18n="footer.note">Demo site — jobs saved on your device. Add a backend later for real users.</p>
+      <p class="footer-note" data-i18n="footer.note">Jobs sync to Firebase cloud when configured.</p>
     </div>
   </footer>
   </div><!-- /appShell -->
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <script src="firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="db.js"></script>
   <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>

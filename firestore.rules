@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /jobs/{jobId} {
+      // Anyone can read posted jobs
+      allow read: if true;
+
+      // Anyone can post a new job with required fields
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'farmerName', 'phone', 'crop', 'workType', 'village',
+          'workers', 'wage', 'startDate', 'duration', 'createdAt'
+        ])
+        && request.resource.data.farmerName is string
+        && request.resource.data.farmerName.size() > 0
+        && request.resource.data.farmerName.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.workers is int
+        && request.resource.data.workers > 0
+        && request.resource.data.workers <= 500
+        && request.resource.data.wage is int
+        && request.resource.data.wage >= 100
+        && request.resource.data.wage <= 5000;
+
+      // No edits/deletes from the public app (add auth later for farmers)
+      allow update, delete: if false;
+    }
+  }
+}

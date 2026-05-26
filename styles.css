@@ -183,6 +183,39 @@ body.lang-te {
   padding: 0.35rem 0.65rem;
 }
 
+.cloud-status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.cloud-status.status-cloud {
+  background: #d4edda;
+  color: #1e6b3a;
+}
+
+.cloud-status.status-local {
+  background: var(--gold-light);
+  color: var(--earth);
+}
+
+.jobs-loading-msg {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem;
+}
+
+.jobs-loading-msg.hidden {
+  display: none;
+}
+
+.jobs-grid.jobs-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 .mobile-switch {
   background: var(--green-100);
   border: none;
