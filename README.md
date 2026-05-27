@@ -1,4 +1,4 @@
-# Karshaka Seva (కర్షక సేవ)
+# Farmer Mitra (రైతు మిత్ర)
 
 Bilingual (Telugu + English) website connecting **farmers** who need workers with **workers** looking for farm jobs.
 
