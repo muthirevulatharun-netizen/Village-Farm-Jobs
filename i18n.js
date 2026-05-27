@@ -1,7 +1,7 @@
 const translations = {
   en: {
-    "meta.title": "Karshaka Seva — Farmer & Worker Connect",
-    brand: "Karshaka Seva",
+    "meta.title": "Farmer Mitra — Dedicated to Farmers",
+    brand: "Farmer Mitra",
     "nav.how": "How it works",
     "nav.jobs": "Find work",
     "nav.post": "Post work",
@@ -92,6 +92,11 @@ const translations = {
     "form.submit": "Post job",
     "form.success": "Job posted successfully!",
     "form.error": "Please fill all required fields.",
+    "form.saving": "Saving...",
+    "form.errorCloud": "Could not save. Check internet or Firebase setup.",
+    "cloud.loading": "Loading jobs...",
+    "cloud.online": "Sync: Cloud",
+    "cloud.local": "Sync: Device",
     "crop.rice": "Rice",
     "crop.cotton": "Cotton",
     "crop.tomato": "Tomato",
@@ -107,13 +112,13 @@ const translations = {
     "work.other": "Other",
     "crops.title": "Common crops & work",
     "footer.tag": "Connecting farmers and agricultural workers",
-    "footer.note":
-      "Demo site — jobs saved on your device. Add a backend later for real users.",
+    "footer.note": "Jobs sync to Firebase cloud when configured.",
     "job.workers": "workers needed",
     "job.wage": "per day",
     "job.days": "days",
     "job.call": "Call farmer",
     "job.whatsapp": "WhatsApp",
+    "job.reveal": "Reveal contact",
     "job.posted": "Posted",
     "job.by": "by",
     "toast.applied": "Contact the farmer using the buttons below.",
@@ -122,8 +127,8 @@ const translations = {
     "demo.added": "Sample jobs loaded for demo.",
   },
   te: {
-    "meta.title": "కర్షక సేవ — రైతు & కూలీ కనెక్ట్",
-    brand: "కర్షక సేవ",
+    "meta.title": "రైతు మిత్ర — రైతుల కోసం",
+    brand: "రైతు మిత్ర",
     "nav.how": "ఎలా పని చేస్తుంది",
     "nav.jobs": "పని వెతకండి",
     "nav.post": "పని పోస్ట్ చేయండి",
@@ -216,6 +221,11 @@ const translations = {
     "form.submit": "జాబ్ పోస్ట్ చేయండి",
     "form.success": "జాబ్ విజయవంతంగా పోస్ట్ అయింది!",
     "form.error": "దయచేసి అన్ని అవసరమైన ఫీల్డ్స్ పూరించండి.",
+    "form.saving": "సేవ్ అవుతోంది...",
+    "form.errorCloud": "సేవ్ కాలేదు. ఇంటర్నెట్ లేదా Firebase సెటప్ చూడండి.",
+    "cloud.loading": "జాబ్స్ లోడ్ అవుతున్నాయి...",
+    "cloud.online": "సింక్: క్లౌడ్",
+    "cloud.local": "సింక్: ఫోన్",
     "crop.rice": "వరి",
     "crop.cotton": "పత్తి",
     "crop.tomato": "టమాట",
@@ -231,13 +241,13 @@ const translations = {
     "work.other": "ఇతర",
     "crops.title": "సాధారణ పంటలు & పనులు",
     "footer.tag": "రైతులు మరియు వ్యవసాయ కూలీలను కలుపుతుంది",
-    "footer.note":
-      "డెమో సైట్ — జాబ్స్ మీ డివైస్ లో సేవ్ అవుతాయి. తర్వాత బ్యాకెండ్ జోడించండి.",
+    "footer.note": "Firebase కాన్ఫిగర్ చేస్తే జాబ్స్ క్లౌడ్‌లో సింక్ అవుతాయి.",
     "job.workers": "మంది కావాలి",
     "job.wage": "రోజుకు",
     "job.days": "రోజులు",
     "job.call": "రైతుకు కాల్",
     "job.whatsapp": "వాట్సాప్",
+    "job.reveal": "కాంటాక్ట్ చూపించు",
     "job.posted": "పోస్ట్",
     "job.by": "ద్వారా",
     "toast.applied": "క్రింది బటన్లతో రైతును సంప్రదించండి.",
@@ -315,6 +325,10 @@ function applyRoleView() {
   document.querySelectorAll(".nav-worker-only").forEach((el) => {
     el.classList.toggle("hidden", role !== "worker");
   });
+
+  // Keep sync status away from worker UI to avoid "connected/online" feeling.
+  const cloudStatus = document.getElementById("cloudStatus");
+  if (cloudStatus) cloudStatus.classList.toggle("hidden", role === "worker");
 }
 
 function labelCrop(value) {

@@ -183,6 +183,39 @@ body.lang-te {
   padding: 0.35rem 0.65rem;
 }
 
+.cloud-status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.cloud-status.status-cloud {
+  background: #d4edda;
+  color: #1e6b3a;
+}
+
+.cloud-status.status-local {
+  background: var(--gold-light);
+  color: var(--earth);
+}
+
+.jobs-loading-msg {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem;
+}
+
+.jobs-loading-msg.hidden {
+  display: none;
+}
+
+.jobs-grid.jobs-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 .mobile-switch {
   background: var(--green-100);
   border: none;
@@ -573,15 +606,17 @@ body.lang-te {
 }
 
 .job-card {
-  background: var(--green-50);
-  border: 1px solid var(--green-100);
+  background: radial-gradient(1200px 400px at -10% -20%, rgba(45, 122, 84, 0.08), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.92) 100%);
+  border: 1px solid rgba(197, 228, 212, 0.9);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
   transition: box-shadow 0.2s, transform 0.15s;
+  box-shadow: 0 10px 28px rgba(16, 24, 40, 0.06);
 }
 
 .job-card:hover {
-  box-shadow: var(--shadow);
+  box-shadow: 0 16px 44px rgba(16, 24, 40, 0.12);
   transform: translateY(-2px);
 }
 
@@ -631,10 +666,19 @@ body.lang-te {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 .job-actions a {
   text-decoration: none;
+}
+
+.job-actions .btn-secondary {
+  border-color: rgba(45, 122, 84, 0.35);
+}
+
+.job-actions .js-reveal-contact {
+  box-shadow: 0 10px 20px rgba(45, 122, 84, 0.18);
 }
 
 .empty-msg {

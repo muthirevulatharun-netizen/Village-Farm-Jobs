@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Connect farmers with agricultural workers — Telugu & English" />
-  <title data-i18n="meta.title">Karshaka Seva — Farmer & Worker Connect</title>
+  <title data-i18n="meta.title">Farmer Mitra — Dedicated to Farmers</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,8 +16,8 @@
     <div class="welcome-card">
       <div class="welcome-brand">
         <span class="welcome-logo" aria-hidden="true">🌾</span>
-        <h1 id="welcomeTitle">Karshaka Seva</h1>
-        <p class="welcome-tagline">కర్షక సేవ</p>
+        <h1 id="welcomeTitle">Farmer Mitra</h1>
+        <p class="welcome-tagline">రైతు మిత్ర</p>
       </div>
 
       <div class="welcome-step" id="stepLang">
@@ -62,7 +62,7 @@
     <div class="container header-inner">
       <a href="#" class="logo" aria-label="Home">
         <span class="logo-icon" aria-hidden="true">🌾</span>
-        <span class="logo-text" data-i18n="brand">Karshaka Seva</span>
+        <span class="logo-text" data-i18n="brand">Farmer Mitra</span>
       </a>
       <nav class="nav" aria-label="Main" id="mainNav">
         <a href="#how" data-i18n="nav.how">How it works</a>
@@ -70,6 +70,7 @@
         <a href="#post" class="nav-farmer-only" data-i18n="nav.post">Post work</a>
       </nav>
       <div class="header-actions">
+        <span id="cloudStatus" class="cloud-status hidden" aria-live="polite"></span>
         <button type="button" class="btn btn-outline btn-switch" id="switchRole" data-i18n="nav.switch">Switch</button>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
@@ -210,6 +211,7 @@
           </select>
         </div>
 
+        <p id="jobsLoading" class="jobs-loading-msg" data-i18n="cloud.loading">Loading jobs from cloud...</p>
         <div id="jobsList" class="jobs-grid" role="list"></div>
         <p id="jobsEmpty" class="empty-msg hidden" data-i18n="jobs.empty">No jobs yet. Farmers can post the first job below.</p>
       </div>
@@ -305,15 +307,19 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p class="footer-brand"><span aria-hidden="true">🌾</span> <span data-i18n="brand">Karshaka Seva</span></p>
+      <p class="footer-brand"><span aria-hidden="true">🌾</span> <span data-i18n="brand">Farmer Mitra</span></p>
       <p class="footer-tag" data-i18n="footer.tag">Connecting farmers and agricultural workers</p>
-      <p class="footer-note" data-i18n="footer.note">Demo site — jobs saved on your device. Add a backend later for real users.</p>
+      <p class="footer-note" data-i18n="footer.note">Jobs sync to Firebase cloud when configured.</p>
     </div>
   </footer>
   </div><!-- /appShell -->
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <script src="firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="db.js"></script>
   <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
